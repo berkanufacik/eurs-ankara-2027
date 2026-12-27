@@ -2,7 +2,7 @@ const {labels,links,options,ratio,title}=publication
 document.title=title
 const $=q=>document.querySelector(q),book=$('#book'),menu=$('select'),detail=$('dialog')
 const count=labels.length
-const pageImage=n=>n+'.jpg'+(n===1||n===count?'?v=4':'')
+const pageImage=n=>n+'.jpg'+'?v=5'
 book.innerHTML=labels.map((title,i)=>`<div class="sheet"><img draggable="false" src="${pageImage(i+1)}" alt=""></div>`).join('')
 labels.forEach((label,i)=>menu.add(new Option((i+1)+' · '+label,i)))
 document.querySelectorAll('.sheet').forEach((sheet,i)=>{
