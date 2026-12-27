@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Delegate Guide</title>
+<link rel="stylesheet" href="reader.css">
+<main aria-label="Publication"><div id="book"></div></main>
+<nav aria-label="Reader">
+<select aria-label="Contents"></select>
+<button id="previous" aria-label="Previous page" title="Previous page">←</button>
+<output aria-live="polite"></output>
+<button id="next" aria-label="Next page" title="Next page">→</button>
+<button id="zoom" title="Zoom" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8m-4-4v8"/></svg></button>
+<button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="motion" aria-pressed="false" aria-label="Reduce motion" title="Reduce motion"><svg viewBox="0 0 24 24"><path d="M2 7h8M3 12h6m-7 5h8M14 5l7 7-7 7"/></svg></button>
+<button class="exit" id="again">Read again</button>
+<button class="exit" id="toc">Contents</button>
+<a href="EuRS.pdf" download="EuRS-Ankara-2027.pdf" aria-label="Download PDF" title="Download PDF">↓ PDF</a>
+</nav>
+<dialog aria-label="Zoomed pages">
+<div id="canvas"></div>
+<div class="zoomTools"><button id="less" aria-label="Zoom out">−</button><span></span><button id="more" aria-label="Zoom in">+</button><button id="close" aria-label="Close">×</button></div>
+</dialog>
+<script src="flip.js"></script>
+<script src="pages.js"></script>
+<script src="reader.js"></script>
+</html>
