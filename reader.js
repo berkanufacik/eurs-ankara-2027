@@ -2,7 +2,8 @@ const {labels,links,options,ratio,title}=publication
 document.title=title
 const $=q=>document.querySelector(q),book=$('#book'),menu=$('select'),detail=$('dialog')
 const count=labels.length
-book.innerHTML=labels.map((title,i)=>`<div class="sheet"><img draggable="false" src="${i+1}.jpg" alt=""></div>`).join('')
+const pageImage=n=>n+'.jpg'+(n===1||n===count?'?v=4':'')
+book.innerHTML=labels.map((title,i)=>`<div class="sheet"><img draggable="false" src="${pageImage(i+1)}" alt=""></div>`).join('')
 labels.forEach((label,i)=>menu.add(new Option((i+1)+' · '+label,i)))
 document.querySelectorAll('.sheet').forEach((sheet,i)=>{
  sheet.firstChild.alt=publication.text?.[i]||labels[i]
@@ -99,7 +100,7 @@ function mountCover(back){
  leaf.className='leaf'
  const face=n=>{
   const img=new Image()
-  img.src=n+'.jpg'
+  img.src=pageImage(n)
   return img
  }
  leaf.append(face(back?count:1),face(back?count-1:2))
@@ -221,7 +222,7 @@ $('#zoom').onclick=()=>{
  $('#canvas').replaceChildren()
  for(let i=active;i<=end(active);i++){
   const img=new Image()
-  img.src=(i+1)+'.jpg'
+  img.src=pageImage(i+1)
   img.alt=labels[i]
   $('#canvas').append(img)
  }
